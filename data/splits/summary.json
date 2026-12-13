@@ -1,0 +1,26 @@
+{
+  "v1_train": {
+    "n": 2160,
+    "per_class": {
+      "paper": 720,
+      "rock": 720,
+      "scissors": 720
+    }
+  },
+  "v1_val": {
+    "n": 360,
+    "per_class": {
+      "paper": 120,
+      "rock": 120,
+      "scissors": 120
+    }
+  },
+  "v1_test": {
+    "n": 372,
+    "per_class": {
+      "paper": 124,
+      "rock": 124,
+      "scissors": 124
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "ok": true,
+  "n_errors": 0,
+  "sets": {
+    "raw_train": {
+      "n_images": 2520,
+      "per_class": {
+        "paper": 840,
+        "rock": 840,
+        "scissors": 840
+      },
+      "modes": {
+        "RGB": 2520
+      },
+      "warnings": [],
+      "errors": []
+    },
+    "raw_test": {
+      "n_images": 372,
+      "per_class": {
+        "paper": 124,
+        "rock": 124,
+        "scissors": 124
+      },
+      "modes": {
+        "RGB": 372
+      },
+      "warnings": [],
+      "errors": []
+    },
+    "new": {
+      "n_images": 0,
+      "per_class": {
+        "paper": 0,
+        "rock": 0,
+        "scissors": 0
+      },
+      "modes": {},
+      "warnings": [
+        "set ini belum berisi gambar (diizinkan: require_new=false)"
+      ],
+      "errors": []
+    }
+  },
+  "duplicates": {
+    "errors": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,25 @@
+data:
+  classes: [paper, rock, scissors]
+  extensions: [".png", ".jpg", ".jpeg"]
+  raw_train_dir: data/raw/train          # dataset publik (train, 2.520 gambar)
+  raw_test_dir: data/raw/valid           # dataset publik ("valid" Roboflow = set uji 372 gambar)
+  new_dir: data/new                      # foto asli kelompok ("data bulan depan")
+  require_new: false                     # false = v1 boleh jalan tanpa foto kelompok; set true untuk tahap v2
+
+validate:
+  min_side: 64
+  allowed_modes: [RGB, RGBA]             # loader selalu .convert("RGB")
+  # nama file foto kelompok: <kelas>_p<orang 1-4>_s<sesi 1-5>_<nomor>.jpg
+  new_filename_pattern: '^(rock|paper|scissors)_p([1-4])_s([1-5])_(\d{2,3})\.(jpg|jpeg)$'
+  report_path: reports/data_validation.json
+
+split:
+  seed: 42
+  val_fraction: 0.15                     # proporsi GRUP (bukan gambar) untuk val v1
+  # grup = id tangan pada nama file publik, mis. "rock01-012.png" -> "rock01"
+  raw_group_regex: '^(.+?)-\d+'
+  new_train_sessions: [1, 2]
+  new_val_sessions: [3]
+  new_test_sessions: [4, 5]
+  out_dir: data/splits
+

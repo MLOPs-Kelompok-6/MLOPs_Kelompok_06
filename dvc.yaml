@@ -1,0 +1,28 @@
+stages:
+  validate:
+    cmd: python -m src.data.validate
+    deps:
+      - src/data/common.py
+      - src/data/validate.py
+      - data/raw
+      - data/new
+    params:
+      - data
+      - validate
+    outs:
+      - reports/data_validation.json:
+          cache: false
+  split:
+    cmd: python -m src.data.split
+    deps:
+      - src/data/common.py
+      - src/data/split.py
+      - data/raw
+      - data/new
+      - reports/data_validation.json
+    params:
+      - data
+      - split
+    outs:
+      - data/splits:
+          cache: false

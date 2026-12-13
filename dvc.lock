@@ -1,0 +1,110 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python -m src.data.validate
+    deps:
+    - path: data/new
+      hash: md5
+      md5: d751713988987e9331980363e24189ce.dir
+      size: 0
+      nfiles: 0
+    - path: data/raw
+      hash: md5
+      md5: 069c512953ebfb047ef314819c933d77.dir
+      size: 17057490
+      nfiles: 2892
+    - path: src/data/common.py
+      hash: md5
+      md5: cefbed0e4ddbb4feefb7e63f80464ff4
+      size: 912
+    - path: src/data/validate.py
+      hash: md5
+      md5: 919565b9b4367bfaa0a59ae829c3f5a1
+      size: 6638
+    params:
+      params.yaml:
+        data:
+          classes:
+          - paper
+          - rock
+          - scissors
+          extensions:
+          - .png
+          - .jpg
+          - .jpeg
+          raw_train_dir: data/raw/train
+          raw_test_dir: data/raw/valid
+          new_dir: data/new
+          require_new: false
+        validate:
+          min_side: 64
+          allowed_modes:
+          - RGB
+          - RGBA
+          new_filename_pattern: 
+            ^(rock|paper|scissors)_p([1-4])_s([1-5])_(\d{2,3})\.(jpg|jpeg)$
+          report_path: reports/data_validation.json
+    outs:
+    - path: reports/data_validation.json
+      hash: md5
+      md5: 1072fca5e0941fe5b4e2668d3951b157
+      size: 890
+  split:
+    cmd: python -m src.data.split
+    deps:
+    - path: data/new
+      hash: md5
+      md5: d751713988987e9331980363e24189ce.dir
+      size: 0
+      nfiles: 0
+    - path: data/raw
+      hash: md5
+      md5: 069c512953ebfb047ef314819c933d77.dir
+      size: 17057490
+      nfiles: 2892
+    - path: reports/data_validation.json
+      hash: md5
+      md5: 1072fca5e0941fe5b4e2668d3951b157
+      size: 890
+    - path: src/data/common.py
+      hash: md5
+      md5: cefbed0e4ddbb4feefb7e63f80464ff4
+      size: 912
+    - path: src/data/split.py
+      hash: md5
+      md5: 1a6587b70b2863f65fcc1eb9dd5c187d
+      size: 5617
+    params:
+      params.yaml:
+        data:
+          classes:
+          - paper
+          - rock
+          - scissors
+          extensions:
+          - .png
+          - .jpg
+          - .jpeg
+          raw_train_dir: data/raw/train
+          raw_test_dir: data/raw/valid
+          new_dir: data/new
+          require_new: false
+        split:
+          seed: 42
+          val_fraction: 0.15
+          raw_group_regex: ^(.+?)-\d+
+          new_train_sessions:
+          - 1
+          - 2
+          new_val_sessions:
+          - 3
+          new_test_sessions:
+          - 4
+          - 5
+          out_dir: data/splits
+    outs:
+    - path: data/splits
+      hash: md5
+      md5: 2bf6dfd82a5c949e9daf87f0c91418f8.dir
+      size: 301862
+      nfiles: 4

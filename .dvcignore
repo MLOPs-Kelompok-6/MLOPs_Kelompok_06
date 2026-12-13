@@ -1,0 +1,3 @@
+# Daftar pola yang diabaikan DVC (sintaks sama seperti .gitignore)
+.DS_Store
+Thumbs.db
