@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MLOps K2-K3
+mlruns/
+mlartifacts/
+*.pt
+*.keras
+*.h5
+mlflow.db
+reports/experiments_summary_smoke.json

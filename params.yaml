@@ -23,3 +23,28 @@ split:
   new_test_sessions: [4, 5]
   out_dir: data/splits
 
+train:
+  img_size: 160            # kecil agar training cepat di laptop/Colab
+  batch_size: 32
+  num_workers: 0           # 0 agar aman di Windows
+  epochs: 5
+  seed: 42
+  augment: false           # v1 sengaja tanpa augmentasi (data bersih) agar drift terlihat
+  min_f1_v1: 0.90          # ambang minimum model v1 (proposal)
+
+experiments:
+  n_trials: 5              # per arsitektur yang di-tuning (total run >= 10)
+  baseline:
+    arch: simple_cnn
+    lr: 0.001
+    weight_decay: 0.0001
+    dropout: 0.3
+    freeze_backbone: false
+  tuned_archs: [mobilenet_v2, efficientnet_b0]
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment_name: rps-v1
+  registered_model_name: rps-classifier
+  alias_champion: champion
+  alias_challenger: challenger

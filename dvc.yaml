@@ -26,3 +26,18 @@ stages:
     outs:
       - data/splits:
           cache: false
+  experiments:
+    cmd: python -m src.models.run_experiments
+    deps:
+      - src/features
+      - src/models
+      - data/splits/v1_train.csv
+      - data/splits/v1_val.csv
+      - data/splits/v1_test.csv
+    params:
+      - train
+      - experiments
+      - mlflow
+    outs:
+      - reports/experiments_summary.json:
+          cache: false
