@@ -1,61 +1,67 @@
 import os
 import random
+
 import requests
 import streamlit as st
 
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 
-st.set_page_config(page_title="Batu-Gunting-Kertas AI", page_icon="✊", layout="centered")
-st.title("✊ ✋ ✌️ Permainan Batu-Gunting-Kertas")
-st.caption("MLOps Kelompok 06 — Serving Model `@champion` via FastAPI")
+st.set_page_config(page_title="Rock-Paper-Scissors AI", page_icon="✊", layout="centered")
+st.title("✊✋✌️ Rock-Paper-Scissors Classifier")
 
 try:
     health = requests.get(f"{API_URL}/health", timeout=3).json()
     if health.get("model_loaded"):
-        st.success(f"API Terhubung | Model aktif: `{health.get('model_uri')}`")
+        st.success(f"Terhubung ke API (`{health['model_uri']}` aktif)")
     else:
         st.warning("API aktif, tetapi model `@champion` belum dimuat di MLflow Registry.")
-except Exception:
+except requests.RequestException:
     st.error(f"Tidak dapat terhubung ke API di `{API_URL}`.")
 
-input_mode = st.radio("Pilih metode input gambar tangan:", ["Upload Gambar", "Kamera (Snapshot)"], horizontal=True)
+tab1, tab2 = st.tabs(["📁 Upload Gambar", "📷 Kamera Snapshot"])
+img_bytes = None
+filename = "upload.png"
 
-img_file = None
-if input_mode == "Upload Gambar":
-    img_file = st.file_uploader("Upload foto gestur tangan (rock / paper / scissors)", type=["jpg", "jpeg", "png"])
-else:
-    img_file = st.camera_input("Ambil foto gestur tanganmu")
+with tab1:
+    uploaded = st.file_uploader("Pilih gambar tangan (rock/paper/scissors)", type=["png", "jpg", "jpeg"])
+    if uploaded:
+        img_bytes = uploaded.getvalue()
+        filename = uploaded.name
+        st.image(img_bytes, caption="Gambar terunggah", width=250)
 
-BEATS = {"rock": "scissors", "scissors": "paper", "paper": "rock"}
-EMOJI = {"rock": "✊ Batu", "paper": "✋ Kertas", "scissors": "✌️ Gunting"}
+with tab2:
+    cam_img = st.camera_input("Ambil foto pose tangan")
+    if cam_img:
+        img_bytes = cam_img.getvalue()
+        filename = "camera.jpg"
 
-if img_file is not None:
-    st.image(img_file, caption="Gambar Input", width=250)
+if img_bytes and st.button("Prediksi & Main!", type="primary"):
+    with st.spinner("Mengirim gambar ke FastAPI..."):
+        res = requests.post(
+            f"{API_URL}/predict",
+            files={"file": (filename, img_bytes, "image/png")},
+            timeout=10,
+        )
 
-    if st.button("Mainkan & Prediksi!", type="primary"):
-        with st.spinner("Mengirim gambar ke FastAPI..."):
-            files = {"file": (img_file.name, img_file.getvalue(), img_file.type or "image/jpeg")}
-            res = requests.post(f"{API_URL}/predict", files=files, timeout=10)
+    if res.status_code == 200:
+        data = res.json()
+        user_move = data["predicted_class"]
+        bot_move = random.choice(["rock", "paper", "scissors"])
 
-        if res.status_code == 200:
-            data = res.json()
-            user_move = data["predicted_class"]
-            conf = data["confidence"]
-            bot_move = random.choice(["rock", "paper", "scissors"])
+        st.subheader(f"Prediksi Kamu: **{user_move.upper()}** ({data['confidence'] * 100:.1f}%)")
+        st.write(f"Pilihan Bot: **{bot_move.upper()}**")
 
-            col1, col2 = st.columns(2)
-            col1.metric("Prediksi Kamu", EMOJI[user_move], f"Confidence: {conf:.1%}")
-            col2.metric("Pilihan Bot", EMOJI[bot_move])
-
-            if user_move == bot_move:
-                st.info("🤝 **Hasil: SERI!**")
-            elif BEATS[user_move] == bot_move:
-                st.balloons()
-                st.success("🎉 **Hasil: KAMU MENANG!**")
-            else:
-                st.error("🤖 **Hasil: BOT MENANG!**")
-
-            with st.expander("Detail Probabilitas"):
-                st.json(data["probabilities"])
+        if user_move == bot_move:
+            st.info("🤝 Hasil: **SERI!**")
+        elif (
+            (user_move == "rock" and bot_move == "scissors")
+            or (user_move == "paper" and bot_move == "rock")
+            or (user_move == "scissors" and bot_move == "paper")
+        ):
+            st.success("🎉 Hasil: **KAMU MENANG!**")
         else:
-            st.error(f"Gagal memprediksi ({res.status_code}): {res.text}")
+            st.error("🤖 Hasil: **BOT MENANG!**")
+
+        st.bar_chart(data["probabilities"])
+    else:
+        st.error(f"Gagal memprediksi ({res.status_code}): {res.text}")
