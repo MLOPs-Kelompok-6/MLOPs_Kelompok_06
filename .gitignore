@@ -230,3 +230,4 @@ mlartifacts/
 *.h5
 mlflow.db
 reports/experiments_summary_smoke.json
+reports/predictions.log
