@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import tempfile
 from pathlib import Path
 
@@ -103,7 +104,7 @@ def main() -> None:
 
     params = load_params()
     mlf = params["mlflow"]
-    mlflow.set_tracking_uri(mlf["tracking_uri"])
+    mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI") or mlf["tracking_uri"])
     mlflow.set_experiment(mlf["experiment_name"] + ("-smoke" if args.smoke else ""))
     print(f"device: {get_device()} | torch {torch.__version__}")
 

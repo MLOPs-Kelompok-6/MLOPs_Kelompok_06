@@ -1,0 +1,167 @@
+{
+  "n_runs": 11,
+  "runs": [
+    {
+      "run_id": "9a26ada15a4c41568994b5ba14095c77",
+      "run_name": "simple_cnn-baseline",
+      "cfg": {
+        "arch": "simple_cnn",
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "dropout": 0.3,
+        "freeze_backbone": false
+      },
+      "val_f1_macro": 0.542493053559452,
+      "val_acc": 0.6527777777777778
+    },
+    {
+      "run_id": "d438b5cda47147949a25869a63c26e95",
+      "run_name": "mobilenet_v2-trial0",
+      "cfg": {
+        "arch": "mobilenet_v2",
+        "lr": 0.0003574712922600243,
+        "weight_decay": 0.006351221010640704,
+        "dropout": 0.39279757672456206,
+        "freeze_backbone": true
+      },
+      "val_f1_macro": 0.9415642578194977,
+      "val_acc": 0.9416666666666667
+    },
+    {
+      "run_id": "75289a6d61ad437e85a7eb964de528a8",
+      "run_name": "mobilenet_v2-trial1",
+      "cfg": {
+        "arch": "mobilenet_v2",
+        "lr": 0.00016998978382700775,
+        "weight_decay": 1.7073967431528114e-06,
+        "dropout": 0.4464704583099741,
+        "freeze_backbone": false
+      },
+      "val_f1_macro": 0.9497171590194845,
+      "val_acc": 0.95
+    },
+    {
+      "run_id": "61181dcd66ba4eb4a24cfd499c5885a0",
+      "run_name": "mobilenet_v2-trial2",
+      "cfg": {
+        "arch": "mobilenet_v2",
+        "lr": 0.00010725209743172001,
+        "weight_decay": 0.00757947995334801,
+        "dropout": 0.4329770563201687,
+        "freeze_backbone": true
+      },
+      "val_f1_macro": 0.8961795750275842,
+      "val_acc": 0.8972222222222223
+    },
+    {
+      "run_id": "ff8c3c1853b74837ab46e99b41490b53",
+      "run_name": "mobilenet_v2-trial3",
+      "cfg": {
+        "arch": "mobilenet_v2",
+        "lr": 0.00018659959624904942,
+        "weight_decay": 1.6480446427978994e-05,
+        "dropout": 0.3099025726528951,
+        "freeze_backbone": true
+      },
+      "val_f1_macro": 0.9133087466079478,
+      "val_acc": 0.9138888888888889
+    },
+    {
+      "run_id": "3000a16da8f247d18d02281cd80460ff",
+      "run_name": "mobilenet_v2-trial4",
+      "cfg": {
+        "arch": "mobilenet_v2",
+        "lr": 0.0008012737503998541,
+        "weight_decay": 3.6138942712165278e-06,
+        "dropout": 0.21685785941408728,
+        "freeze_backbone": false
+      },
+      "val_f1_macro": 1.0,
+      "val_acc": 1.0
+    },
+    {
+      "run_id": "7ac10f7567ff4584922e1757323a28b9",
+      "run_name": "efficientnet_b0-trial0",
+      "cfg": {
+        "arch": "efficientnet_b0",
+        "lr": 0.0003574712922600243,
+        "weight_decay": 0.006351221010640704,
+        "dropout": 0.39279757672456206,
+        "freeze_backbone": true
+      },
+      "val_f1_macro": 0.783861945623014,
+      "val_acc": 0.8027777777777778
+    },
+    {
+      "run_id": "7691b2e88a9f4d1390408ebd4cbba553",
+      "run_name": "efficientnet_b0-trial1",
+      "cfg": {
+        "arch": "efficientnet_b0",
+        "lr": 0.00016998978382700775,
+        "weight_decay": 1.7073967431528114e-06,
+        "dropout": 0.4464704583099741,
+        "freeze_backbone": false
+      },
+      "val_f1_macro": 1.0,
+      "val_acc": 1.0
+    },
+    {
+      "run_id": "ab4af56863054607bec11dbe0c8d0e3e",
+      "run_name": "efficientnet_b0-trial2",
+      "cfg": {
+        "arch": "efficientnet_b0",
+        "lr": 0.00010725209743172001,
+        "weight_decay": 0.00757947995334801,
+        "dropout": 0.4329770563201687,
+        "freeze_backbone": true
+      },
+      "val_f1_macro": 0.7439078507414237,
+      "val_acc": 0.7722222222222223
+    },
+    {
+      "run_id": "0f24f61cfc3545cc853b71acd6c459db",
+      "run_name": "efficientnet_b0-trial3",
+      "cfg": {
+        "arch": "efficientnet_b0",
+        "lr": 0.00018659959624904942,
+        "weight_decay": 1.6480446427978994e-05,
+        "dropout": 0.3099025726528951,
+        "freeze_backbone": true
+      },
+      "val_f1_macro": 0.7615683845870992,
+      "val_acc": 0.7861111111111111
+    },
+    {
+      "run_id": "8849ee5d565f4ef78d665c7944408011",
+      "run_name": "efficientnet_b0-trial4",
+      "cfg": {
+        "arch": "efficientnet_b0",
+        "lr": 0.0008012737503998541,
+        "weight_decay": 3.6138942712165278e-06,
+        "dropout": 0.21685785941408728,
+        "freeze_backbone": false
+      },
+      "val_f1_macro": 1.0,
+      "val_acc": 1.0
+    }
+  ],
+  "best": {
+    "run_id": "3000a16da8f247d18d02281cd80460ff",
+    "run_name": "mobilenet_v2-trial4",
+    "cfg": {
+      "arch": "mobilenet_v2",
+      "lr": 0.0008012737503998541,
+      "weight_decay": 3.6138942712165278e-06,
+      "dropout": 0.21685785941408728,
+      "freeze_backbone": false
+    },
+    "val_f1_macro": 1.0
+  },
+  "test": {
+    "test_f1_macro": 1.0,
+    "test_acc": 1.0,
+    "threshold": 0.9,
+    "passes_threshold": true,
+    "registered_version": "1"
+  }
+}

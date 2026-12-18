@@ -7,7 +7,8 @@ from pathlib import Path
 from torch.utils.data import DataLoader, Dataset
 
 from src.data.common import ROOT
-from src.features.preprocessing import build_transform, load_rgb
+from src.features.image_io import load_rgb
+from src.features.preprocessing import build_transform
 
 
 class ManifestDataset(Dataset):
