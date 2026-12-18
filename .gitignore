@@ -230,3 +230,6 @@ mlartifacts/
 *.h5
 mlflow.db
 reports/experiments_summary_smoke.json
+
+# MLflow data dilacak DVC
+/mlflow-data
