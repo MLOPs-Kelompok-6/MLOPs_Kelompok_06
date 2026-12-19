@@ -5,9 +5,9 @@ stages:
     deps:
     - path: data/new
       hash: md5
-      md5: d751713988987e9331980363e24189ce.dir
-      size: 0
-      nfiles: 0
+      md5: 7d052e3b8678b98a531858748109e762.dir
+      size: 781451391
+      nfiles: 300
     - path: data/raw
       hash: md5
       md5: 069c512953ebfb047ef314819c933d77.dir
@@ -35,7 +35,7 @@ stages:
           raw_train_dir: data/raw/train
           raw_test_dir: data/raw/valid
           new_dir: data/new
-          require_new: false
+          require_new: true
         validate:
           min_side: 64
           allowed_modes:
@@ -47,16 +47,16 @@ stages:
     outs:
     - path: reports/data_validation.json
       hash: md5
-      md5: 1072fca5e0941fe5b4e2668d3951b157
-      size: 890
+      md5: fdcfee400d2a257f84870d9f655e00c8
+      size: 800
   split:
     cmd: python -m src.data.split
     deps:
     - path: data/new
       hash: md5
-      md5: d751713988987e9331980363e24189ce.dir
-      size: 0
-      nfiles: 0
+      md5: 7d052e3b8678b98a531858748109e762.dir
+      size: 781451391
+      nfiles: 300
     - path: data/raw
       hash: md5
       md5: 069c512953ebfb047ef314819c933d77.dir
@@ -64,8 +64,8 @@ stages:
       nfiles: 2892
     - path: reports/data_validation.json
       hash: md5
-      md5: 1072fca5e0941fe5b4e2668d3951b157
-      size: 890
+      md5: fdcfee400d2a257f84870d9f655e00c8
+      size: 800
     - path: src/data/common.py
       hash: md5
       md5: cefbed0e4ddbb4feefb7e63f80464ff4
@@ -88,7 +88,7 @@ stages:
           raw_train_dir: data/raw/train
           raw_test_dir: data/raw/valid
           new_dir: data/new
-          require_new: false
+          require_new: true
         split:
           seed: 42
           val_fraction: 0.15
@@ -105,9 +105,9 @@ stages:
     outs:
     - path: data/splits
       hash: md5
-      md5: 2bf6dfd82a5c949e9daf87f0c91418f8.dir
-      size: 301862
-      nfiles: 4
+      md5: 62bdbd57b705600b96446141866f7145.dir
+      size: 316944
+      nfiles: 7
   drift_reference:
     cmd: python -m src.monitoring.reference
     deps:
