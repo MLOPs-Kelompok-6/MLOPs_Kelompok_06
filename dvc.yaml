@@ -41,3 +41,13 @@ stages:
     outs:
       - reports/experiments_summary.json:
           cache: false
+  drift_reference:
+    cmd: python -m src.monitoring.reference
+    deps:
+      - src/monitoring/image_features.py
+      - src/monitoring/reference.py
+      - data/splits/v1_train.csv
+      - data/raw
+    outs:
+      - reports/monitoring/reference_features.csv:
+          cache: false
