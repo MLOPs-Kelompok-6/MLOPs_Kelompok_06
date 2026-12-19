@@ -108,3 +108,28 @@ stages:
       md5: 2bf6dfd82a5c949e9daf87f0c91418f8.dir
       size: 301862
       nfiles: 4
+  drift_reference:
+    cmd: python -m src.monitoring.reference
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 069c512953ebfb047ef314819c933d77.dir
+      size: 17057490
+      nfiles: 2892
+    - path: data/splits/v1_train.csv
+      hash: md5
+      md5: 6c23df2f5524fcf33157eba01a15cd70
+      size: 222738
+    - path: src/monitoring/image_features.py
+      hash: md5
+      md5: 22cf5c9da573c5c63aa3e4061adee8f4
+      size: 672
+    - path: src/monitoring/reference.py
+      hash: md5
+      md5: a40b1e9a35074f729fddd4056312a068
+      size: 1128
+    outs:
+    - path: reports/monitoring/reference_features.csv
+      hash: md5
+      md5: 4a6a5581d8ab3d611bddd453387a3dfd
+      size: 302879

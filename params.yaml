@@ -48,3 +48,15 @@ mlflow:
   registered_model_name: rps-classifier
   alias_champion: champion
   alias_challenger: challenger
+
+monitoring:
+  features: [brightness, contrast, saturation, mean_r, mean_g, mean_b]
+  psi_bins: 10
+  psi_threshold: 0.2          # PSI > 0.2 = fitur dianggap drift
+  drift_share_threshold: 0.5  # data drift jika >= 50% fitur drift
+  f1_drop_threshold: 0.05     # retraining jika F1-macro turun > 5 poin dari acuan v1
+  min_samples: 30             # di bawah ini keputusan = "data belum cukup"
+  reference_csv: reports/monitoring/reference_features.csv
+  logs_path: logs/predictions.jsonl
+  report_dir: reports/monitoring
+  reference_f1: null          # null = ambil dari reports/experiments_summary.json

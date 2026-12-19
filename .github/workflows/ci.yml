@@ -19,3 +19,5 @@ jobs:
         run: ruff check .
       - name: Unit test
         run: pytest -q
+      - name: Build Docker image API
+        run: docker build -t rps-api .
