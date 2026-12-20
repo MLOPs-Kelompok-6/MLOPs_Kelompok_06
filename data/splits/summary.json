@@ -22,5 +22,29 @@
       "rock": 124,
       "scissors": 124
     }
+  },
+  "new_train": {
+    "n": 120,
+    "per_class": {
+      "paper": 40,
+      "rock": 40,
+      "scissors": 40
+    }
+  },
+  "new_val": {
+    "n": 60,
+    "per_class": {
+      "paper": 20,
+      "rock": 20,
+      "scissors": 20
+    }
+  },
+  "new_test": {
+    "n": 120,
+    "per_class": {
+      "paper": 40,
+      "rock": 40,
+      "scissors": 40
+    }
   }
 }

@@ -29,16 +29,16 @@
       "errors": []
     },
     "new": {
-      "n_images": 0,
+      "n_images": 300,
       "per_class": {
-        "paper": 0,
-        "rock": 0,
-        "scissors": 0
+        "paper": 100,
+        "rock": 100,
+        "scissors": 100
       },
-      "modes": {},
-      "warnings": [
-        "set ini belum berisi gambar (diizinkan: require_new=false)"
-      ],
+      "modes": {
+        "RGB": 300
+      },
+      "warnings": [],
       "errors": []
     }
   },
