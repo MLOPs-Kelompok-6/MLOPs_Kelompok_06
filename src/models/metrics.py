@@ -15,6 +15,24 @@ def compute_metrics(y_true: list[int], y_pred: list[int], classes: list[str]) ->
     }
 
 
+def f1_macro_from_cm(cm: list[list[int]]) -> float:
+    """F1-macro dari confusion matrix (baris = aktual, kolom = prediksi). Bisa dijumlahkan lintas set."""
+    n = len(cm)
+    scores = []
+    for k in range(n):
+        tp = cm[k][k]
+        fp = sum(cm[i][k] for i in range(n)) - tp
+        fn = sum(cm[k]) - tp
+        denom = 2 * tp + fp + fn
+        scores.append(0.0 if denom == 0 else 2 * tp / denom)
+    return sum(scores) / n
+
+
+def sum_confusion(*cms: list[list[int]]) -> list[list[int]]:
+    n = len(cms[0])
+    return [[sum(cm[i][j] for cm in cms) for j in range(n)] for i in range(n)]
+
+
 def save_confusion_matrix_png(cm: list[list[int]], classes: list[str], path: str, title: str) -> None:
     import matplotlib
 
