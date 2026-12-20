@@ -1,0 +1,48 @@
+{
+  "champion": {
+    "version": "1",
+    "run_id": "3000a16da8f247d18d02281cd80460ff",
+    "scores": {
+      "v1_test_f1": 1.0,
+      "v1_test_acc": 1.0,
+      "new_test_f1": 0.21533222459808346,
+      "new_test_acc": 0.30833333333333335,
+      "combined_f1": 0.8342214147998313,
+      "n_v1_test": 372,
+      "n_new_test": 120
+    }
+  },
+  "challenger": {
+    "version": "2",
+    "run_id": "a57bdae2de984db7b8a81439f705f43d",
+    "scores": {
+      "v1_test_f1": 1.0,
+      "v1_test_acc": 1.0,
+      "new_test_f1": 0.7091464091464091,
+      "new_test_acc": 0.7,
+      "combined_f1": 0.9279862985096731,
+      "n_v1_test": 372,
+      "n_new_test": 120
+    }
+  },
+  "criteria": {
+    "min_gain_new": 0.05,
+    "max_drop_v1": 0.01
+  },
+  "decision": {
+    "promote": true,
+    "gain_new_test": 0.4938141845483257,
+    "drop_v1_test": 0.0,
+    "gain_ok": true,
+    "drop_ok": true,
+    "reasons": [
+      "F1 foto kelompok naik 49.4 poin (syarat naik >= 5): LOLOS",
+      "F1 uji v1 turun 0.0 poin (syarat turun <= 1): LOLOS"
+    ]
+  },
+  "promoted": true,
+  "promotion": {
+    "old_champion": "1",
+    "new_champion": "2"
+  }
+}

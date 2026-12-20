@@ -4,7 +4,7 @@ data:
   raw_train_dir: data/raw/train          # dataset publik (train, 2.520 gambar)
   raw_test_dir: data/raw/valid           # dataset publik ("valid" Roboflow = set uji 372 gambar)
   new_dir: data/new                      # foto asli kelompok ("data bulan depan")
-  require_new: true                     # false = v1 boleh jalan tanpa foto kelompok; set true untuk tahap v2
+  require_new: true                      # false = v1 boleh jalan tanpa foto kelompok; set true untuk tahap v2
 
 validate:
   min_side: 64
@@ -60,3 +60,14 @@ monitoring:
   logs_path: logs/predictions.jsonl
   report_dir: reports/monitoring
   reference_f1: null          # null = ambil dari reports/experiments_summary.json
+
+retrain:
+  epochs: 5
+  lr: 0.0002               # lebih kecil dari training awal karena fine-tuning dari champion
+  new_repeat: 5            # foto kelompok diulang 5x per epoch agar tidak tenggelam (120 vs 2160)
+  augment: true            # v2 memakai augmentasi agar lebih tahan terhadap foto asli
+  min_gain_new: 0.05       # F1-macro foto kelompok sesi 4-5 naik >= 5 poin
+  max_drop_v1: 0.01        # F1-macro uji v1 turun <= 1 poin
+  alias_previous: previous # alias champion lama setelah promosi (untuk rollback)
+  report_json: reports/v1_vs_v2.json
+  report_md: reports/v1_vs_v2.md
