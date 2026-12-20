@@ -1,0 +1,101 @@
+{
+  "n_reference": 2160,
+  "n_current": 300,
+  "features": [
+    {
+      "feature": "brightness",
+      "psi": 8.283089355027482,
+      "ks_stat": 1.0,
+      "ks_pvalue": 1e-323,
+      "ref_mean": 209.31381435185187,
+      "cur_mean": 125.77555666666667,
+      "drift": true
+    },
+    {
+      "feature": "contrast",
+      "psi": 3.255424633791606,
+      "ks_stat": 0.4803703703703704,
+      "ks_pvalue": 4.716985598830913e-56,
+      "ref_mean": 68.11504120370371,
+      "cur_mean": 58.56596666666667,
+      "drift": true
+    },
+    {
+      "feature": "saturation",
+      "psi": 4.164729948099007,
+      "ks_stat": 0.6319444444444444,
+      "ks_pvalue": 5.140072824515857e-101,
+      "ref_mean": 24.704914814814817,
+      "cur_mean": 48.845906666666664,
+      "drift": true
+    },
+    {
+      "feature": "mean_r",
+      "psi": 8.283091500525558,
+      "ks_stat": 1.0,
+      "ks_pvalue": 1e-323,
+      "ref_mean": 214.91503703703702,
+      "cur_mean": 129.41178333333335,
+      "drift": true
+    },
+    {
+      "feature": "mean_g",
+      "psi": 8.283089355027482,
+      "ks_stat": 1.0,
+      "ks_pvalue": 1e-323,
+      "ref_mean": 207.3364273148148,
+      "cur_mean": 124.55820333333334,
+      "drift": true
+    },
+    {
+      "feature": "mean_b",
+      "psi": 8.283089355027482,
+      "ks_stat": 0.991574074074074,
+      "ks_pvalue": 3.5e-323,
+      "ref_mean": 204.8028101851852,
+      "cur_mean": 122.54623666666666,
+      "drift": true
+    }
+  ],
+  "performance": {
+    "n_labeled": 300,
+    "f1_macro": 0.25832620337801443,
+    "accuracy": 0.35333333333333333,
+    "f1_per_class": {
+      "paper": 0.267515923566879,
+      "rock": 0.5074626865671642,
+      "scissors": 0.0
+    },
+    "confusion_matrix": [
+      [
+        21,
+        72,
+        7
+      ],
+      [
+        14,
+        85,
+        1
+      ],
+      [
+        22,
+        78,
+        0
+      ]
+    ],
+    "reference_f1": 1.0,
+    "f1_drop": 0.7416737966219855
+  },
+  "decision": {
+    "action": "retrain",
+    "data_drift": true,
+    "drift_share": 1.0,
+    "performance_drop": true,
+    "reasons": [
+      "data drift: 100% fitur PSI > 0.2",
+      "kinerja turun 74.2 poin (> 5)"
+    ]
+  },
+  "source": "logs",
+  "model_version": "1"
+}
