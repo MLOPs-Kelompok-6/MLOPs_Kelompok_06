@@ -32,8 +32,10 @@ def get_device() -> torch.device:
 
 def train_one_run(cfg: dict, params: dict, loaders, run_name: str, nested: bool = False,
                   pretrained: bool = True, epochs: int | None = None,
-                  extra_tags: dict | None = None) -> dict:
-    """Latih satu konfigurasi. `cfg`: arch, lr, weight_decay, dropout, freeze_backbone."""
+                  extra_tags: dict | None = None, init_model: nn.Module | None = None) -> dict:
+    """Latih satu konfigurasi. `cfg`: arch, lr, weight_decay, dropout, freeze_backbone
+    (kunci tambahan seperti img_size/augment ikut dicatat dan menimpa nilai default params).
+    `init_model`: bila diberikan, training dilanjutkan dari bobot model ini (fine-tuning)."""
     t, classes = params["train"], params["data"]["classes"]
     epochs = epochs or t["epochs"]
     train_loader, val_loader, _ = loaders
@@ -42,18 +44,22 @@ def train_one_run(cfg: dict, params: dict, loaders, run_name: str, nested: bool 
 
     with mlflow.start_run(run_name=run_name, nested=nested) as run:
         mlflow.log_params({
-            **cfg, "epochs": epochs, "batch_size": t["batch_size"], "img_size": t["img_size"],
+            "epochs": epochs, "batch_size": t["batch_size"], "img_size": t["img_size"],
             "augment": t["augment"], "seed": t["seed"], "pretrained": pretrained,
             "device": str(device), "n_train": len(train_loader.dataset),
             "n_val": len(val_loader.dataset),
+            **cfg,
         })
         mlflow.set_tags({"git_commit": git_commit(), "data_version": data_version(),
                          **(extra_tags or {})})
         mlflow.log_dict({"classes": classes}, "classes.json")
         mlflow.log_text(yaml.safe_dump(params, allow_unicode=True), "params.yaml")
 
-        model = build_model(cfg["arch"], len(classes), pretrained, cfg["dropout"],
-                            cfg["freeze_backbone"]).to(device)
+        if init_model is not None:
+            model = init_model.to(device)
+        else:
+            model = build_model(cfg["arch"], len(classes), pretrained, cfg["dropout"],
+                                cfg["freeze_backbone"]).to(device)
         optimizer = torch.optim.AdamW(
             [p for p in model.parameters() if p.requires_grad],
             lr=cfg["lr"], weight_decay=cfg["weight_decay"],
