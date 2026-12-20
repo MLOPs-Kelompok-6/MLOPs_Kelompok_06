@@ -14,3 +14,4 @@ reports/experiments_summary_smoke.json
 logs/*
 !logs/.gitkeep
 /mlflow-data
+reports/v1_vs_v2_smoke.*

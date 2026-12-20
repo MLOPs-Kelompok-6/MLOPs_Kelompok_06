@@ -21,3 +21,5 @@ jobs:
         run: pytest -q
       - name: Build Docker image API
         run: docker build -t rps-api .
+      - name: Build Docker image UI
+        run: docker build -f ui/Dockerfile -t rps-ui .
