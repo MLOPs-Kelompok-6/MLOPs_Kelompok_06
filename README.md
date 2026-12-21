@@ -21,7 +21,17 @@ Atur remote lokal di `.dvc/config.local` (otomatis tidak masuk Git karena path b
 dvc remote add -d --local storage "<jalur-folder-bersama-di-komputer-anda>"
 dvc remote list --local
 ```
-*(Jika tidak memakai Google Drive for Desktop, unduh folder Drive sebagai ZIP, ekstrak, lalu arahkan path di atas ke folder hasil ekstrak.)*
+> **Catatan jika tidak memakai Google Drive for Desktop (unduh sebagai ZIP via browser):**
+> 1. Unduh folder Drive di atas sebagai ZIP; jika Google Drive memecah unduhan menjadi beberapa `.zip`, ekstrak **semua bagian** ke **folder tujuan yang sama** dan arahkan path `storage` ke folder yang di dalamnya langsung berisi subfolder `files/`.
+> 2. Google Drive web otomatis menambahi ekstensi (`.jpg`/`.png`/`.zip`) pada berkas hash DVC saat membuat arsip ZIP. Sebelum menjalankan `dvc pull`, hapus ekstensi tambahan di dalam `files/md5` terlebih dahulu:
+>    - **Windows (PowerShell):**
+>      ```powershell
+>      Get-ChildItem "<jalur-folder-ekstrak>\files\md5" -Recurse -File | Where-Object { $_.Extension -notin "", ".dir" } | Rename-Item -NewName { $_.BaseName }
+>      ```
+>    - **Linux/macOS (Bash):**
+>      ```bash
+>      find "<jalur-folder-ekstrak>/files/md5" -type f ! -name "*.dir" -name "*.*" -exec sh -c 'for f; do mv "$f" "${f%.*}"; done' _ {} +
+>      ```
 
 Pilih salah satu jalur `dvc pull`:
 ```bash
