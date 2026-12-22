@@ -3,6 +3,8 @@
 [![CI](https://github.com/MLOPs-Kelompok-6/MLOPs_Kelompok_06/actions/workflows/ci.yml/badge.svg)](https://github.com/MLOPs-Kelompok-6/MLOPs_Kelompok_06/actions)
 
 > Siklus MLOps end-to-end **K1–K7** lengkap: data & versioning (DVC), tracking eksperimen & registry (MLflow + Optuna), serving API + UI (FastAPI, Streamlit, Docker), CI/CD & testing (GitHub Actions, pytest, ruff), monitoring drift (PSI, KS-test, Evidently), serta retraining & promosi model `v2`.
+>
+> **Video Demo End-to-End (Google Drive):** https://drive.google.com/file/d/1Gi5qgd5QsxXTwWFfhbul8PVUvelQn0zm/view?usp=sharing
 
 ## Setup
 ```bash
@@ -114,6 +116,12 @@ Champion lama otomatis diberi alias `previous` untuk rollback. Skenario demo len
 | 2 | Akeyla Fairuz Shafi | 123450119 | Experiment tracking & registry (K2, K3) |
 | 3 | Muhammad Ridwan | 123450091 | Serving API, Docker & UI Streamlit (K4) |
 | 4 | Muhammad Naufal Ramadhan | 123450113 | CI/CD, testing & monitoring (K5, K6, K7) |
+
+## Dokumentasi & Video Demo
+- **Video demo (5–7 menit):** https://drive.google.com/file/d/1Gi5qgd5QsxXTwWFfhbul8PVUvelQn0zm/view?usp=sharing
+- **Laporan teknis:** [`reports/Laporan_MLOps_Kelompok_06_RPS.pdf`](reports/Laporan_MLOps_Kelompok_06_RPS.pdf)
+- **Slide presentasi:** [`reports/MLOps_Kel06_Presentasi.pptx`](reports/MLOps_Kel06_Presentasi.pptx)
+- **Lembar kontribusi:** [`reports/MLOPS_Kel06_Kontribusi.pdf`](reports/MLOPS_Kel06_Kontribusi.pdf)
 
 ## Uji
 ```bash
